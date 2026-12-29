@@ -6,10 +6,10 @@
 
 [![Release](https://img.shields.io/badge/release-v3.1.0-5DB7E8?style=for-the-badge)](https://github.com/ziadkarem00/ai-water-meter/releases)
 [![Manifest V3](https://img.shields.io/badge/Chrome_%26_Edge-Manifest_V3-236B94?style=for-the-badge)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
-[![Privacy](https://img.shields.io/badge/Privacy-100%25_Local_%26_Zero_Tracking-2E7D32?style=for-the-badge)](#8-privacy--security-guarantees)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero_(Vanilla_JS)-F59E0B?style=for-the-badge)](#9-repository-structure--architecture)
+[![Privacy](https://img.shields.io/badge/Privacy-Local_Processing-2E7D32?style=for-the-badge)](#5-privacy-and-permissions)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero_(Vanilla_JS)-F59E0B?style=for-the-badge)](#6-repository-structure--updating-selectors)
 
-[**⬇ Download Latest Release (`ai-water-meter.zip`)**](https://github.com/ziadkarem00/ai-water-meter/releases/latest) · [**How to Install (60s)**](#2-how-to-download--install-step-by-step-user-guide) · [**How It Works**](#5-how-the-water--hardware-estimates-work) · [**Interactive Preview**](preview/ai_water_meter_preview.html)
+[**⬇ Download Latest Release (`ai-water-meter.zip`)**](https://github.com/ziadkarem00/ai-water-meter/releases/latest) · [**Installation**](#2-how-to-download--install-step-by-step-user-guide) · [**How It Works**](#4-scientific-benchmarks--estimation-methodology)
 
 ![AI Water Meter Hero Banner](screenshots/ai_water_meter_hero_banner.png)
 
@@ -25,19 +25,19 @@ Every time you send a prompt to an AI assistant, high-density graphics processor
 
 - **Signature 1-Liter Baby-Blue Bottle:** Gradually fills up as your conversation grows, featuring a two-layer water split (light baby blue `#A7D8F5` for **on-site server cooling water** above deeper sky blue `#5DB7E8` for **off-site power-plant water**) and a subtle 4-mood expression (*Sleepy*, *Happy*, *Warm/Sweating*, and *Celebrating* when you fill a full 1L bottle).
 - **5-Second Human Perspective:** Translates small milliliter figures into everyday equivalents (*"About 5 drops"*, *"About 3 sips"*, *"About half a cup"*, *"About 2 bottles"*) right above the exact milliliter estimate (*"42.9 ml cooling · rough estimate"*).
-- **Simple by Default, Deep on Tap:** Shows a calm, compact `220px` companion card (`<= 25` words) by default. One click opens a **3-Step Friendly "Why?" Popup** or a **4-Tab Nerd Mode** with full server hardware telemetry (`GPU-seconds`, `NVIDIA H100` power assumptions, `KV cache` memory growth, `PUE`, and `WUE`).
+- **Simple by Default, Deep on Tap:** Shows a calm, compact `220px` companion card (`<= 25` words) by default. One click opens a **3-Step Friendly "Why?" Popup** or a **4-Tab Nerd Mode** with modeled server hardware assumptions (`GPU-seconds`, `NVIDIA H100` power assumptions, `KV cache` memory growth, `PUE`, and `WUE`).
 - **Honest Awareness Framing:** AI providers do not publish real-time per-prompt telemetry. Every number in AI Water Meter is clearly labeled as a **rough estimate** for education and awareness.
 
 ---
 
 ## 2. How to Download & Install (Step-by-Step User Guide)
 
-You can install **AI Water Meter** in **Google Chrome**, **Microsoft Edge**, **Brave**, **Arc**, or **Opera** in under 60 seconds—no coding, terminal, or build tools needed.
+The extension targets Chromium Manifest V3 browsers. The source snapshot does not include the icon files referenced by the manifest, the standalone preview, or the previously advertised test suite. The existing v3.1.0 release archive contains all manifest-referenced icons, scripts and popup; its JavaScript matches the tracked source. Use that archive to install. The source checkout is not a complete load-unpacked package.
 
 ![How to Install AI Water Meter in 60 Seconds](screenshots/ai_water_meter_install_guide.png)
 
 ### Option A: Quick Install from GitHub Releases (Recommended for Users)
-1. **Download the ZIP:** Go to the [**Releases page**](https://github.com/ziadkarem00/ai-water-meter/releases/latest) and click **`ai-water-meter.zip`** under **Assets** to download it.
+1. **Download the ZIP:** Go to the [**Releases page**](https://github.com/ziadkarem00/ai-water-meter/releases/latest) and download the verified `ai-water-meter.zip` release asset.
 2. **Unzip the Archive:** Right-click `ai-water-meter.zip` and extract it to a permanent folder on your computer (for example, `Documents/ai-water-meter`). Inside, you will see the `ai-water-meter` folder containing `manifest.json`.
 3. **Open Your Browser's Extensions Page:**
    - **Google Chrome:** Type `chrome://extensions` in the address bar and press **Enter**.
@@ -51,10 +51,10 @@ You can install **AI Water Meter** in **Google Chrome**, **Microsoft Edge**, **B
 ```bash
 git clone https://github.com/ziadkarem00/ai-water-meter.git
 cd ai-water-meter
-# Run the automated verification test suite (10/10 checks)
-node tests/run_tests.js
+# Inspect source or run a syntax check
+node --check estimator.js
 ```
-Then load the repository root folder via `chrome://extensions` → **Load unpacked**.
+The source tree needs its missing manifest-referenced icons before it can load unpacked.
 
 ---
 
@@ -97,7 +97,7 @@ Click the **AI Water Meter** droplet icon in your browser toolbar to see:
 
 ## 4. Scientific Benchmarks & Estimation Methodology
 
-All calculations live in `config.js` and `estimator.js`. Because AI companies do not expose real-time per-prompt server telemetry, AI Water Meter models energy and water using peer-reviewed academic frameworks and official environmental disclosures:
+All calculations live in `config.js` and `estimator.js`. Because AI companies do not expose real-time per-prompt server telemetry, AI Water Meter models energy and water with configurable assumptions inspired by published research and environmental disclosures:
 
 ```text
 total_energy_kWh   = server_energy_kWh × PUE
@@ -106,25 +106,29 @@ powerplant_water_ml= total_energy_kWh  × offsite_grid_L_per_kWh × 1000
 total_water_ml     = cooling_water_ml  + powerplant_water_ml
 ```
 
-| Scenario Lens | Base Server Energy (Medium Reply) | PUE | On-Site Cooling WUE | Off-Site Grid Water | Typical Medium Prompt Result | Primary Source / Benchmark |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1. Official Numbers** (`official_2025`) | `0.24 Wh` | `1.10` | `1.15 L/kWh` | `0.00 L/kWh` *(on-site only)* | **~0.28 mL** *(~5 drops)* | [Google Cloud Blog (Aug 2025)](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference) (`0.24 Wh`, `0.26 mL`) & [OpenAI / Sam Altman (Jun 2025)](https://towardsdatascience.com/lets-analyze-openais-claims-about-chatgpt-energy-use/) (`0.34 Wh`, `~0.32 mL`) |
-| **2. Realistic (Default)** (`realistic_full`) | `1.10 Wh` | `1.16` | `1.45 L/kWh` | `3.90 L/kWh` | **~6.6 mL** *(1.6 mL cooling + 5.0 mL grid)* | Full-chain model combining on-site evaporative cooling with US average thermoelectric grid water intensity ([LBNL / TechTarget](https://www.techtarget.com/news/A-shadow-water-problem-AIs-power-demand-shifts-consumption-upstream/856955/)) |
-| **3A. Scary — Hot Summer** (`hot_climate`) | `2.60 Wh` | `1.25` | `2.60 L/kWh` | `4.52 L/kWh` | **~21.5 mL** *(6.8 mL cooling + 14.7 mL grid)* | Peak summer cooling demand (`WUE > 2.2 L/kWh`) on water-intensive regional grids ([GreenCalculus](https://greencalculus.com/data/ai-water-usage/), [ModulEdge](https://www.moduledge.com/blog/ai-water-usage)) |
-| **3B. Scary — 2023 Viral Study** (`viral_2023`) | `4.00 Wh` | `1.17` | `0.55 L/kWh` | `3.14 L/kWh` | **~16.9 mL** *(~30 replies per 500 mL bottle)* | [Li et al., UC Riverside (arXiv:2304.03271)](https://arxiv.org/abs/2304.03271) & [UC Riverside News](https://news.ucr.edu/articles/2023/04/28/ai-programs-consume-large-volumes-scarce-water) |
+The following are the shipped configuration defaults (not independently measured provider values). Token scaling, reasoning mode and cooling-system adjustments change the result; for the official and realistic presets, the estimator uses 0.24 Wh for Gemini and 0.32 Wh for ChatGPT before scaling instead of the generic base.
+
+| Scenario | Generic base energy before scaling | PUE | On-site WUE (L/kWh) | Grid water (L/kWh) |
+| --- | ---: | ---: | ---: | ---: |
+| Official (`official_2025`) | 0.28 Wh | 1.12 | 1.05 | 0.00 |
+| Realistic (`realistic_full`) | 0.29 Wh | 1.16 | 0.92 | 2.18 |
+| Hot climate (`hot_climate`) | 0.32 Wh | 1.25 | 2.15 | 2.55 |
+| Older study (`viral_2023`) | 4.00 Wh | 1.17 | 0.55 | 3.14 |
+
+Reference context: [Google Cloud's inference-impact report](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference) and [Li et al., 2023](https://arxiv.org/abs/2304.03271). These inform illustrative scenarios, not verification of the water consumed by any particular chat. The estimator does not identify actual server hardware, cooling system, electricity grid, token count or hidden reasoning tokens.
 
 ### Hardware & Context-Length Assumptions (Nerd Mode → Servers Tab)
 - **GPU Node Baseline:** Modeled on an 8-GPU [NVIDIA H100 SXM5](https://www.nvidia.com/en-us/data-center/h100/) HGX node (`700 W` TDP per GPU, `80 GB` HBM3 memory, [MorphLLM](https://www.morphllm.com/nvidia-h100)).
 - **KV-Cache Memory Scaling:** Uses `0.32 MB per token` of active context in HBM3 (`320 KB/token` for 70B-class GQA models in BF16; [Prompt20 KV Cache Math](https://blog.prompt20.com/posts/kv-cache/), [AWS KV Cache Tiering Blog](https://aws.amazon.com/blogs/storage/accelerate-inference-with-kv-cache-tiering-on-aws/), [GigaGPU](https://gigagpu.com/kv-cache-explained-vram/)).
-- **Closed-Loop Cooling Option:** Selecting **Closed-loop liquid cooling** sets on-site evaporative `WUE = 0.00 L/kWh`, reflecting next-generation zero-evaporation data centers ([Microsoft Cloud Blog](https://www.microsoft.com/en-us/microsoft-cloud/blog/2024/12/09/sustainable-by-design-next-generation-datacenters-consume-zero-water-for-cooling/), [Introl](https://introl.com/blog/water-usage-efficiency-wue-ai-data-center-cooling-guide-2025)).
+- **Closed-Loop Cooling Option:** Selecting **Closed-loop liquid cooling** multiplies the scenario's on-site WUE by 0.02, modeling near-zero (not zero) on-site water; its PUE multiplier is 1.04. This does not measure a real data center; see the background discussion ([Microsoft Cloud Blog](https://www.microsoft.com/en-us/microsoft-cloud/blog/2024/12/09/sustainable-by-design-next-generation-datacenters-consume-zero-water-for-cooling/), [Introl](https://introl.com/blog/water-usage-efficiency-wue-ai-data-center-cooling-guide-2025)).
 - **Reasoning / Thinking Multiplier:** Applies a `2.5×` multiplier when reasoning indicators (`Thought for...`, `Show thinking`) are detected ([Epoch AI](https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use), [arXiv:2505.09598](https://arxiv.org/html/2505.09598v5)).
 
 ---
 
-## 5. Privacy & Security Guarantees
+## 5. Privacy and Permissions
 
-- **Zero Text Storage:** AI Water Meter **never stores, logs, or transmits** your prompts or AI responses. DOM text is measured transiently (`text.trim().length`) solely to estimate token count and immediately discarded.
-- **Zero Network Calls:** No analytics, no telemetry servers, no external fonts, and no remote scripts or images.
+- **Text processing:** The current implementation reads visible page text to estimate token lengths; stored statistics/settings are local and the inspected source does not include an external telemetry endpoint. Visible text lengths are used for the token estimate.
+- **Local extension logic:** No network requests for analytics were found in the inspected JavaScript. This does not describe the host websites' network traffic.
 - **Minimal Permissions:** Requests only `"storage"` (`chrome.storage.local`) and runs exclusively on `https://chatgpt.com/*`, `https://chat.openai.com/*`, and `https://gemini.google.com/*`.
 
 ---
@@ -141,14 +145,11 @@ ai-water-meter/
 ├── bottle.js                             # Inline SVG 1L bottle, icon set & Canvas PNG share card
 ├── content.js                            # Shadow DOM widget, Why popup, Nerd mode & observer
 ├── popup.html / popup.css / popup.js     # Browser toolbar popup & settings drawer
-├── icons/                                # Extension icons (icon16.png, icon48.png, icon128.png)
-├── screenshots/                          # Repository showcase images & installation guide
-├── preview/ai_water_meter_preview.html   # Standalone interactive preview (all 12 UI surfaces)
-└── tests/run_tests.js                    # Automated Node.js verification suite (10/10 checks)
+└── screenshots/                          # Repository showcase images & installation guide
 ```
 
 - **Updating DOM Selectors (`selectors.js`):** If ChatGPT or Gemini updates its web interface, open `selectors.js` and add the new CSS selector at the top of `assistantMessages`, `userMessages`, or `composerBox` inside `SITE_SELECTORS.chatgpt` or `SITE_SELECTORS.gemini`.
-- **Running Automated Tests:** Run `node tests/run_tests.js` to execute all 10 unit and layout verification suites.
+- **Verification:** `node --check estimator.js` checks JavaScript syntax. The advertised automated test suite is not included in the current repository. The estimator exposes CommonJS functions, allowing small offline tests using `require('./estimator.js')`.
 
 ---
 
