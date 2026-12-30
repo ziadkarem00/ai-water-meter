@@ -24,7 +24,7 @@ Every time you send a prompt to an AI assistant, high-density graphics processor
 **AI Water Meter** brings that hidden infrastructure to life right inside **ChatGPT** (`chatgpt.com`, `chat.openai.com`) and **Google Gemini** (`gemini.google.com`) with a crafted indie-utility aesthetic:
 
 - **Signature 1-Liter Baby-Blue Bottle:** Gradually fills up as your conversation grows, featuring a two-layer water split (light baby blue `#A7D8F5` for **on-site server cooling water** above deeper sky blue `#5DB7E8` for **off-site power-plant water**) and a subtle 4-mood expression (*Sleepy*, *Happy*, *Warm/Sweating*, and *Celebrating* when you fill a full 1L bottle).
-- **5-Second Human Perspective:** Translates small milliliter figures into everyday equivalents (*"About 5 drops"*, *"About 3 sips"*, *"About half a cup"*, *"About 2 bottles"*) right above the exact milliliter estimate (*"42.9 ml cooling · rough estimate"*).
+- **5-Second Human Perspective:** Translates small milliliter figures into everyday equivalents (*"About 5 drops"*, *"About 3 sips"*, *"About half a cup"*, *"About 2 bottles"*) right above the modeled milliliter estimate (*"42.9 ml cooling · rough estimate"*).
 - **Simple by Default, Deep on Tap:** Shows a calm, compact `220px` companion card (`<= 25` words) by default. One click opens a **3-Step Friendly "Why?" Popup** or a **4-Tab Nerd Mode** with modeled server hardware assumptions (`GPU-seconds`, `NVIDIA H100` power assumptions, `KV cache` memory growth, `PUE`, and `WUE`).
 - **Honest Awareness Framing:** AI providers do not publish real-time per-prompt telemetry. Every number in AI Water Meter is clearly labeled as a **rough estimate** for education and awareness.
 
@@ -77,7 +77,7 @@ Designed to be read in 10 seconds with zero technical jargon:
 2. **Step 2:** *Powerful computers in a data center process it and get hot.*
 3. **Step 3:** *Water helps cool the building, and power plants also use water to generate electricity.*
 - **3-Value Water Breakdown & Stacked Bar:** Clearly separates **Cooling water** (`#A7D8F5`), **Power-plant water** (`#5DB7E8`), and **Total water**, with display-layer rounding reconciliation so `Cooling + Power-plant = Total` always holds.
-- **Long-Chat Context Notice:** Automatically notes when a long conversation increases energy and water usage because the model re-reads earlier messages.
+- **Long-Chat Context Notice:** Models longer visible conversations as higher context cost. Actual provider caching, truncation and reuse of earlier messages are unknown.
 
 ### D. Nerd Mode (4-Tab Technical Drawer)
 Click **`Nerd mode`** on the widget or **`See the nerdy details →`** inside the Why popup to open the full technical modal (`Escape` or `✕` to close, Left/Right arrow keys to switch tabs):
@@ -114,6 +114,18 @@ The following are the shipped configuration defaults (not independently measured
 | Realistic (`realistic_full`) | 0.29 Wh | 1.16 | 0.92 | 2.18 |
 | Hot climate (`hot_climate`) | 0.32 Wh | 1.25 | 2.15 | 2.55 |
 | Older study (`viral_2023`) | 4.00 Wh | 1.17 | 0.55 | 3.14 |
+
+**How to interpret the numbers:** The "low", "typical", "hot" and "high" outputs correspond to separate configured scenarios in [`estimator.js`](estimator.js), not confidence intervals or observed minimum/maximum provider measurements. "Official" is the extension's preset label, not a provider-certified value for the current chat. Actual hardware, routing, batching, caching, context truncation, energy and cooling are not exposed to the extension. Decimal places indicate calculation precision, not measurement accuracy.
+
+**Illustrative arithmetic (not a measured reply):** Fix hypothetical server energy at 1 Wh (0.001 kWh), use the realistic preset's unadjusted PUE of 1.16, on-site WUE of 0.92 L/kWh and grid intensity of 2.18 L/kWh:
+
+| Component | Calculation | Modeled value |
+| --- | --- | ---: |
+| Cooling | 0.001 × 0.92 × 1000 | 0.92 mL |
+| Electricity generation | 0.001 × 1.16 × 2.18 × 1000 | 2.5288 mL |
+| Total | 0.92 + 2.5288 | 3.4488 mL (about 3.45 mL) |
+
+This example isolates the formula; it is not the extension's baseline reply, calibrated provider telemetry or a scientific estimate for any individual query. The actual estimator also applies its model/context and cooling adjustments. See [`config.js`](config.js) and [`estimator.js`](estimator.js) for the implementation.
 
 Reference context: [Google Cloud's inference-impact report](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference) and [Li et al., 2023](https://arxiv.org/abs/2304.03271). These inform illustrative scenarios, not verification of the water consumed by any particular chat. The estimator does not identify actual server hardware, cooling system, electricity grid, token count or hidden reasoning tokens.
 
