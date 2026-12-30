@@ -32,7 +32,7 @@ Every time you send a prompt to an AI assistant, high-density graphics processor
 
 ## 2. How to Download & Install (Step-by-Step User Guide)
 
-The extension targets Chromium Manifest V3 browsers. The source snapshot does not include the icon files referenced by the manifest, the standalone preview, or the previously advertised test suite. The existing v3.1.0 release archive contains all manifest-referenced icons, scripts and popup; its JavaScript matches the tracked source. Use that archive to install. The source checkout is not a complete load-unpacked package.
+The extension targets Chromium Manifest V3 browsers. The source tree includes the original manifest-referenced icons restored byte-for-byte from the published v3.1.0 release archive; all referenced local assets are present. The standalone preview and previously advertised test suite are still not included. The existing release archive remains the recommended download.
 
 ![How to Install AI Water Meter in 60 Seconds](screenshots/ai_water_meter_install_guide.png)
 
@@ -54,7 +54,7 @@ cd ai-water-meter
 # Inspect source or run a syntax check
 node --check estimator.js
 ```
-The source tree needs its missing manifest-referenced icons before it can load unpacked.
+The source tree contains all manifest-referenced local assets. Load it unpacked as described above; browser installation has not been re-tested after restoring the original icons.
 
 ---
 
