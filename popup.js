@@ -163,6 +163,13 @@
     const scen = Estimator.normalizeScenarioId(settings.scenario);
     const coolType = settings.coolingType || 'evaporative';
     const baseCalc = getScenarioBaselineCalc(scen, coolType);
+    const examples = Object.keys(Config.SCENARIOS).filter(id => Config.SCENARIOS[id].id === id).map(id => {
+      const row = document.createElement('div');
+      const ml = getScenarioBaselineCalc(id, coolType).totalWaterMl;
+      row.textContent = Config.SCENARIOS[id].label + ' · ' + ml.toFixed(2) + ' mL';
+      return row;
+    });
+    document.getElementById('scenario-example').replaceChildren(...examples);
     const ratio = getScenarioScaleRatio(scen, coolType);
 
     const coolingSharePct = baseCalc.coolingSharePct;
@@ -241,6 +248,7 @@
     infoBtn.addEventListener('click', () => {
       if (infoPanel.hasAttribute('hidden')) infoPanel.removeAttribute('hidden');
       else infoPanel.setAttribute('hidden', '');
+      infoBtn.setAttribute('aria-expanded', String(!infoPanel.hidden));
     });
 
     const settingsBtn = document.getElementById('toggle-settings-btn');

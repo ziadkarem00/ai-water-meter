@@ -385,3 +385,7 @@ body {
   font-weight: 600;
   cursor: pointer;
 }
+
+.model-note { font-size: 12px; line-height: 1.45; color: var(--text-secondary); }
+.info-panel a { color: inherit; text-decoration: underline; }
+#scenario-example { font-variant-numeric: tabular-nums; font-weight: 600; }

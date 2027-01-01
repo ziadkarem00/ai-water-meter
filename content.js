@@ -528,7 +528,7 @@
                 <div class="nerd-box-title">Energy &amp; Cooling Assumptions</div>
                 <div class="nerd-kv-rows">
                   <div class="kv-row"><span>Energy estimate (this chat):</span><strong id="nerd-energy-wh">0 Wh (0 kWh)</strong></div>
-                  <div class="kv-row"><span>Selected scenario:</span><strong id="nerd-scen-name">Realistic</strong></div>
+                  <div class="kv-row"><span>Selected scenario:</span><strong id="nerd-scen-name">Cooling + grid</strong></div>
                   <div class="kv-row"><span>Cooling assumptions:</span><strong id="nerd-cool-assump">Evaporative · WUE 0.92 L/kWh</strong></div>
                   <div class="kv-row"><span>Session totals (1 L bottles):</span><strong id="nerd-session-btls">Chat 0 · Today 0 · All-time 0</strong></div>
                 </div>
@@ -633,15 +633,15 @@
               <div class="differ-list">
                 <div class="differ-card">
                   <strong>Newer versus older hardware</strong>
-                  <p>Modern H100 and TPU fleets use roughly 0.24–0.34 Wh per median text prompt. Early 2023 academic models examined 2020-era GPT-3 hardware (~4.0 Wh per query)—more than 10× the electricity.</p>
+                  <p>Energy per reply depends on model, hardware and workload. The higher energy preset assumes 4 Wh before scaling for text length.</p>
                 </div>
                 <div class="differ-card">
                   <strong>Cooling water versus total water footprint</strong>
-                  <p>Company disclosures (Google's ~0.26 ml, OpenAI's ~0.32 ml) report on-site server cooling water only. Independent academic studies also include off-site water evaporated at thermoelectric and hydroelectric power stations.</p>
+                  <p>Cooling only excludes electricity generation. Cooling + grid adds a modeled water cost for power generation.</p>
                 </div>
                 <div class="differ-card">
                   <strong>Data center location, climate &amp; cooling design</strong>
-                  <p>Evaporative cooling towers in hot, dry desert summers consume far more water than facilities in cool climates. Newer closed-loop liquid cooling systems recirculate fluid through dry radiators with near-zero ongoing water evaporation.</p>
+                  <p>The actual site, weather and heat rejection system are unknown. Even a closed liquid loop may rely on evaporative cooling elsewhere.</p>
                 </div>
                 <div class="differ-card">
                   <strong>Reported figures versus modeled estimates</strong>
@@ -657,17 +657,17 @@
                 <label class="nerd-field">
                   <span>Scenario Preset</span>
                   <select id="nerd-set-scenario">
-                    <option value="official">Official numbers — Based on reported company figures</option>
-                    <option value="realistic">Realistic — Cooling and electricity-generation water</option>
-                    <option value="scary">Scary numbers — A higher-impact illustrative scenario</option>
+                    <option value="official">Cooling only</option>
+                    <option value="realistic">Cooling + grid</option>
+                    <option value="scary">Higher assumptions</option>
                   </select>
                 </label>
 
                 <label class="nerd-field" id="nerd-scary-variant-wrap">
-                  <span>High-Impact Scenario Variant (when using Scary numbers)</span>
+                  <span>Higher assumptions variant</span>
                   <select id="nerd-set-scary-variant">
-                    <option value="viral_2023">Older 2023 study (GPT-3 era ~16.9 ml / reply)</option>
-                    <option value="hot_climate">Hot-climate data center (High evaporative cooling ~1.7 ml / reply)</option>
+                    <option value="viral_2023">Higher energy per reply</option>
+                    <option value="hot_climate">Higher cooling demand</option>
                   </select>
                 </label>
 

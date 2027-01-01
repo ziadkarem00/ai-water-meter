@@ -14,12 +14,17 @@
         <span class="brand-dot"></span>
         <h1 class="brand-title">AI Water Meter</h1>
       </div>
-      <button id="info-toggle-btn" class="icon-btn" type="button" aria-label="About rough estimates" title="About these estimates">i</button>
+      <button id="info-toggle-btn" aria-expanded="false" aria-controls="info-panel" class="icon-btn" type="button" aria-label="About rough estimates" title="About these estimates">i</button>
     </header>
 
-    <!-- Honesty Note -->
+    <div class="model-note">Illustrative estimates from text length. Actual water use is unknown. Open ⓘ for assumptions and sources.</div>
     <section id="info-panel" class="info-panel" hidden>
-      Approximate estimates for fun and awareness, not direct scientific measurements. Conversation text is never stored or transmitted.
+      <strong>Same text, different assumptions</strong>
+      <p>160 prompt characters, 1,200 reply characters and no earlier context. Changing the cooling setting updates this example.</p>
+      <div id="scenario-example" aria-live="polite"></div>
+      <p>These scenarios illustrate sensitivity, without giving a statistical confidence interval. Totals rescale a baseline estimate. We cannot observe server energy, cooling or the local grid.</p>
+      <p><a href="https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference" target="_blank" rel="noreferrer">Google</a> reported 0.26 mL for the median Gemini Apps text prompt in May 2025. That figure applies to its study.</p>
+      <a href="https://arxiv.org/abs/2304.03271" target="_blank" rel="noreferrer">Li et al.</a> discuss how time, location and electricity generation affect estimates. The presets are illustrative assumptions chosen for this extension.
     </section>
 
     <!-- Primary Card: How much water have my AI chats used today? -->
@@ -61,9 +66,9 @@
         <label class="field full">
           <span>Scenario</span>
           <select id="setting-scenario">
-            <option value="official">Official numbers — Based on reported company figures</option>
-            <option value="realistic">Realistic — Cooling and electricity-generation water</option>
-            <option value="scary">Scary numbers — Higher-impact illustrative scenario</option>
+            <option value="official">Cooling only</option>
+            <option value="realistic">Cooling + grid</option>
+            <option value="scary">Higher assumptions</option>
           </select>
         </label>
 

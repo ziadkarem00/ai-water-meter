@@ -46,35 +46,32 @@
         id: 'thinking',
         label: 'Thinking / Reasoning Model',
         multiplier: 4.5,
-        reason: 'Reasoning model detected in UI: generates hidden internal chain-of-thought tokens before answering (4.5× compute multiplier).'
+        reason: 'UI suggests reasoning mode. We assume 4.5× compute. Actual compute and hidden tokens are unknown.'
       }
     },
 
     /**
      * SIMPLE 3-OPTION SCENARIO SELECTOR (User-facing in v3.0)
-     * Maps cleanly to the internal research scenarios:
-     *   - 'official'  -> 'official_2025'  ("Official numbers" — Google & OpenAI reports)
-     *   - 'realistic' -> 'realistic_full' ("Realistic" — default: server cooling + power plants)
-     *   - 'scary'     -> 'viral_2023'     ("Scary numbers" — older 2023 study & hot climates)
+     * Preserve legacy scenario IDs for saved settings. Values are illustrative.
      */
     SIMPLE_SCENARIOS: {
       official: {
         id: 'official',
         internalScenarioId: 'official_2025',
-        label: 'Official numbers',
-        shortDesc: 'What Google (~0.26 ml) and OpenAI (~0.32 ml) report for cooling servers only.'
+        label: 'Cooling only',
+        shortDesc: 'Excludes water used to generate electricity.'
       },
       realistic: {
         id: 'realistic',
         internalScenarioId: 'realistic_full',
-        label: 'Realistic (Default)',
-        shortDesc: 'Server cooling water plus the water power plants use to make the electricity (~1 ml/reply).'
+        label: 'Cooling + grid',
+        shortDesc: 'Includes an assumed water cost for generating electricity.'
       },
       scary: {
         id: 'scary',
         internalScenarioId: 'viral_2023',
-        label: 'Scary numbers',
-        shortDesc: 'Based on the viral 2023 study on older, hungrier AI models and hot-climate cooling towers (~17 ml/reply).'
+        label: 'Higher assumptions',
+        shortDesc: 'Assumes more energy per reply or more water for cooling.'
       }
     },
 
@@ -85,10 +82,10 @@
       official_2025: {
         id: 'official_2025',
         simpleId: 'official',
-        label: 'Official reported (2025)',
-        shortLabel: 'Official numbers',
-        badge: 'Cooling Only (~0.26–0.32 ml)',
-        friendlyExplain: 'Google and OpenAI measure only the water evaporated at their modern data centers to cool the servers (~5 drops per message).',
+        label: 'Cooling only',
+        shortLabel: 'Cooling only',
+        badge: 'On-site only',
+        friendlyExplain: 'Excludes water used to generate electricity.',
         baseEnergyWh: 0.28,
         onsiteWUE: 1.05,
         PUE: 1.12,
@@ -97,10 +94,10 @@
       realistic_full: {
         id: 'realistic_full',
         simpleId: 'realistic',
-        label: 'Realistic full footprint',
-        shortLabel: 'Realistic',
-        badge: 'Cooling + Power Grid (~1.0 ml)',
-        friendlyExplain: 'Counts both data-center server cooling (~0.27 ml) AND the water power stations use to generate the electricity (~0.73 ml).',
+        label: 'Cooling + grid',
+        shortLabel: 'Cooling + grid',
+        badge: 'On-site and electricity',
+        friendlyExplain: 'Includes an assumed water cost for generating electricity.',
         baseEnergyWh: 0.29,
         onsiteWUE: 0.92,
         PUE: 1.16,
@@ -111,8 +108,8 @@
         simpleId: 'scary',
         label: 'Hot-climate data center',
         shortLabel: 'Hot Climate',
-        badge: 'Hot Desert Summer (~1.7 ml)',
-        friendlyExplain: 'Data centers in hot, dry regions (like Arizona in summer) evaporate more than twice as much water to keep GPUs cool.',
+        badge: 'Higher cooling input',
+        friendlyExplain: 'Illustrates higher cooling demand. The facility location and local weather are unknown.',
         baseEnergyWh: 0.32,
         onsiteWUE: 2.15,
         PUE: 1.25,
@@ -121,10 +118,10 @@
       viral_2023: {
         id: 'viral_2023',
         simpleId: 'scary',
-        label: 'Viral study (2023, older models)',
-        shortLabel: 'Scary numbers',
-        badge: '2020 GPT-3 Era (~16.9 ml / reply)',
-        friendlyExplain: 'The famous 2023 UC Riverside study ("a 500 ml bottle for 10 to 50 replies") modeled older 2020-era GPT-3 servers that used ~12× more electricity per reply.',
+        label: 'Higher energy',
+        shortLabel: 'Higher assumptions',
+        badge: 'Higher energy input',
+        friendlyExplain: 'Assumes more energy per reply or more water for cooling.',
         baseEnergyWh: 4.00,
         onsiteWUE: 0.55,
         PUE: 1.17,
@@ -157,11 +154,11 @@
       },
       closed_loop: {
         id: 'closed_loop',
-        label: 'Closed-Loop Liquid Cooling (Near-Zero Water)',
-        shortLabel: 'Closed-Loop (~0 water)',
+        label: 'Closed loop with dry cooling',
+        shortLabel: 'Dry cooling model',
         wueMultiplier: 0.02,
         pueMultiplier: 1.04,
-        description: 'Recycles liquid coolant in a sealed loop with dry radiators, using almost zero water.'
+        description: 'Assumes dry heat rejection and 2% of the baseline on-site water intensity. Grid water may still apply.'
       }
     },
 
